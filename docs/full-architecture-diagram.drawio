@@ -1,0 +1,359 @@
+<mxfile host="app.diagrams.net" modified="2024-01-01T00:00:00.000Z" agent="5.0" etag="def456" version="22.1.16" type="device">
+  <diagram name="Electron Emerald Full Architecture" id="full-architecture">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        
+        <!-- Title -->
+        <mxCell id="title" value="Electron Emerald - Complete DevOps Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=18;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="20" width="400" height="30" as="geometry" />
+        </mxCell>
+        
+        <!-- GitHub Repository -->
+        <mxCell id="github-repo" value="GitHub Repository&#xa;• Source Code&#xa;• Issues &amp; PRs&#xa;• Releases" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1f2328;strokeColor=#ffffff;fontSize=12;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="50" y="80" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- GitHub Actions -->
+        <mxCell id="github-actions" value="GitHub Actions&#xa;CI/CD Pipeline" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2ea043;strokeColor=#ffffff;fontSize=14;fontStyle=1;fontColor=#ffffff;" vertex="1" parent="1">
+          <mxGeometry x="280" y="80" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- CI Pipeline -->
+        <mxCell id="ci-pipeline" value="CI Pipeline&#xa;• Lint &amp; Format&#xa;• Type Check&#xa;• Unit Tests&#xa;• Build Validation" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0277bd;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="280" y="200" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- CD Pipeline -->
+        <mxCell id="cd-pipeline" value="CD Pipeline&#xa;• Build App&#xa;• Package Binaries&#xa;• Create Release&#xa;• Deploy Artifacts" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#7b1fa2;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="280" y="300" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Testing Suite -->
+        <mxCell id="testing-suite" value="Testing Suite&#xa;• Vitest (Unit)&#xa;• React Testing Library&#xa;• E2E Tests&#xa;• Coverage Reports" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff3e0;strokeColor=#f57c00;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="50" y="200" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Code Quality -->
+        <mxCell id="code-quality" value="Code Quality&#xa;• ESLint&#xa;• Prettier&#xa;• Husky Hooks&#xa;• SonarQube" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8f5e8;strokeColor=#2e7d32;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="50" y="300" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Security Scanning -->
+        <mxCell id="security-scan" value="Security Scanning&#xa;• npm audit&#xa;• Snyk&#xa;• CodeQL&#xa;• Dependency Check" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffebee;strokeColor=#c62828;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="50" y="400" width="180" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Artifact Storage -->
+        <mxCell id="artifact-storage" value="Artifact Storage&#xa;• GitHub Releases&#xa;• Binary Downloads&#xa;• Version Management&#xa;• Auto-updater" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e3f2fd;strokeColor=#1976d2;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="280" y="400" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Main Process -->
+        <mxCell id="main-process" value="Main Process&#xa;(Node.js)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="500" y="120" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Renderer Process -->
+        <mxCell id="renderer-process" value="Renderer Process&#xa;(React UI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="900" y="120" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Preload Script -->
+        <mxCell id="preload-script" value="Preload Script&#xa;(IPC Bridge)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="700" y="120" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Services Layer -->
+        <mxCell id="services" value="Services Layer&#xa;• UserService&#xa;• DatabaseService&#xa;• IpcManager&#xa;• LoggingService" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="500" y="220" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Database -->
+        <mxCell id="database" value="SQLite Database&#xa;(better-sqlite3)&#xa;• User Data&#xa;• App Settings&#xa;• Logs" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="500" y="320" width="160" height="100" as="geometry" />
+        </mxCell>
+        
+        <!-- UI Components -->
+        <mxCell id="ui-components" value="UI Components&#xa;• UserList&#xa;• UserForm&#xa;• LanguageSelector&#xa;• ErrorBoundary" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="900" y="220" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- State Management -->
+        <mxCell id="state-mgmt" value="State Management&#xa;• React Hooks&#xa;• Context API&#xa;• i18n Context&#xa;• Theme Provider" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="900" y="320" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- IPC Channels -->
+        <mxCell id="ipc-channels" value="IPC Channels&#xa;• database:*&#xa;• window:*&#xa;• app:*&#xa;• logger:*" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="700" y="220" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- TypeORM -->
+        <mxCell id="typeorm" value="TypeORM&#xa;• User Entity&#xa;• Migrations&#xa;• Repository Pattern&#xa;• Connection Pool" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="500" y="440" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- shadcn/ui -->
+        <mxCell id="shadcn-ui" value="shadcn/ui&#xa;• Button&#xa;• Input&#xa;• Dialog&#xa;• Toast&#xa;• Form" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="1100" y="220" width="120" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Tailwind CSS -->
+        <mxCell id="tailwind" value="Tailwind CSS&#xa;• Utility Classes&#xa;• Dark Mode&#xa;• Responsive&#xa;• Custom Theme" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="1100" y="320" width="120" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Build Tools -->
+        <mxCell id="build-tools" value="Build Tools&#xa;• Vite (Frontend)&#xa;• TypeScript&#xa;• electron-builder&#xa;• PostCSS" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="700" y="440" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Monitoring -->
+        <mxCell id="monitoring" value="Monitoring&#xa;• Error Tracking&#xa;• Performance&#xa;• Usage Analytics&#xa;• Crash Reports" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fce4ec;strokeColor=#ad1457;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="900" y="440" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Logging -->
+        <mxCell id="logging" value="Logging System&#xa;• Winston&#xa;• Log Rotation&#xa;• Error Levels&#xa;• File Output" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f1f8e9;strokeColor=#689f38;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="500" y="540" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Auto Updater -->
+        <mxCell id="auto-updater" value="Auto Updater&#xa;• electron-updater&#xa;• Version Check&#xa;• Silent Updates&#xa;• Rollback Support" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e8eaf6;strokeColor=#3f51b5;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="700" y="540" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Configuration -->
+        <mxCell id="configuration" value="Configuration&#xa;• Environment Variables&#xa;• App Settings&#xa;• User Preferences&#xa;• Feature Flags" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff8e1;strokeColor=#ff8f00;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="900" y="540" width="160" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Performance -->
+        <mxCell id="performance" value="Performance&#xa;• Bundle Analysis&#xa;• Memory Profiling&#xa;• CPU Monitoring&#xa;• Startup Time" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e0f2f1;strokeColor=#00695c;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="1100" y="440" width="120" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Accessibility -->
+        <mxCell id="accessibility" value="Accessibility&#xa;• ARIA Labels&#xa;• Keyboard Nav&#xa;• Screen Reader&#xa;• High Contrast" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f3e5f5;strokeColor=#8e24aa;fontSize=11" vertex="1" parent="1">
+          <mxGeometry x="1100" y="540" width="120" height="80" as="geometry" />
+        </mxCell>
+        
+        <!-- Connections -->
+        <!-- GitHub to Actions -->
+        <mxCell id="conn1" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="github-repo" target="github-actions">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Actions to CI -->
+        <mxCell id="conn2" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="github-actions" target="ci-pipeline">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- CI to CD -->
+        <mxCell id="conn3" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ci-pipeline" target="cd-pipeline">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- CD to Artifacts -->
+        <mxCell id="conn4" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cd-pipeline" target="artifact-storage">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- GitHub to Testing -->
+        <mxCell id="conn5" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="github-repo" target="testing-suite">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Testing to Quality -->
+        <mxCell id="conn6" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="testing-suite" target="code-quality">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Quality to Security -->
+        <mxCell id="conn7" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="code-quality" target="security-scan">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Main IPC connections -->
+        <mxCell id="conn8" value="" style="endArrow=classic;startArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-process" target="preload-script">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <mxCell id="conn9" value="" style="endArrow=classic;startArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="preload-script" target="renderer-process">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Main to Services -->
+        <mxCell id="conn10" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="main-process" target="services">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Services to Database -->
+        <mxCell id="conn11" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="services" target="database">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Renderer to UI -->
+        <mxCell id="conn12" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="renderer-process" target="ui-components">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- UI to State -->
+        <mxCell id="conn13" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ui-components" target="state-mgmt">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Preload to IPC -->
+        <mxCell id="conn14" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="preload-script" target="ipc-channels">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Database to TypeORM -->
+        <mxCell id="conn15" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="database" target="typeorm">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- UI to shadcn -->
+        <mxCell id="conn16" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="ui-components" target="shadcn-ui">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- State to Tailwind -->
+        <mxCell id="conn17" value="" style="endArrow=classic;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="state-mgmt" target="tailwind">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Services to Logging -->
+        <mxCell id="conn18" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="typeorm" target="logging">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- IPC to Build Tools -->
+        <mxCell id="conn19" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="ipc-channels" target="build-tools">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Build Tools to Auto Updater -->
+        <mxCell id="conn20" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="build-tools" target="auto-updater">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- State to Monitoring -->
+        <mxCell id="conn21" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="state-mgmt" target="monitoring">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Monitoring to Configuration -->
+        <mxCell id="conn22" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="monitoring" target="configuration">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- shadcn to Performance -->
+        <mxCell id="conn23" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="shadcn-ui" target="performance">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Tailwind to Accessibility -->
+        <mxCell id="conn24" value="" style="endArrow=classic;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="tailwind" target="accessibility">
+          <mxGeometry width="50" height="50" relative="1" as="geometry">
+            <mxPoint x="600" y="300" as="sourcePoint" />
+            <mxPoint x="650" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        
+        <!-- Labels -->
+        <mxCell id="label1" value="DevOps Pipeline" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=3;" vertex="1" parent="1">
+          <mxGeometry x="160" y="60" width="100" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="label2" value="Application Core" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=3;" vertex="1" parent="1">
+          <mxGeometry x="700" y="100" width="100" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="label3" value="Quality Assurance" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=3;" vertex="1" parent="1">
+          <mxGeometry x="90" y="180" width="100" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="label4" value="Infrastructure" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=3;" vertex="1" parent="1">
+          <mxGeometry x="530" y="520" width="100" height="20" as="geometry" />
+        </mxCell>
+        
+        <mxCell id="label5" value="User Experience" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=12;fontStyle=3;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="200" width="100" height="20" as="geometry" />
+        </mxCell>
+        
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

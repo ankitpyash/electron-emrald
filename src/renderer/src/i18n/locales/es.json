@@ -1,0 +1,20 @@
+{
+  "title": "Gestión de Usuarios",
+  "users": "Usuarios",
+  "addUser": "Agregar Usuario",
+  "editUser": "Editar Usuario",
+  "deleteUser": "Eliminar Usuario",
+  "name": "Nombre",
+  "email": "Correo",
+  "age": "Edad",
+  "actions": "Acciones",
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "delete": "Eliminar",
+  "edit": "Editar",
+  "confirmDelete": "¿Estás seguro de que quieres eliminar este usuario?",
+  "userCreated": "Usuario creado exitosamente",
+  "userUpdated": "Usuario actualizado exitosamente",
+  "userDeleted": "Usuario eliminado exitosamente",
+  "language": "Idioma"
+}

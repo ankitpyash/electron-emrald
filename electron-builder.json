@@ -1,0 +1,33 @@
+{
+  "appId": "com.example.electron-emerald",
+  "productName": "Electron Emerald",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "dist-react/**/*",
+    "node_modules/**/*",
+    "database/**/*",
+    "migrations/**/*",
+    "resources/**/*"
+  ],
+  "asarUnpack": [
+    "node_modules/better-sqlite3/**/*",
+    "node_modules/serialport/**/*",
+    "node_modules/@serialport/**/*",
+    "node_modules/call-bind-apply-helpers/**/*",
+    "database/**/*",
+    "migrations/**/*"
+  ],
+  "includeSubNodeModules": true,
+  "buildDependenciesFromSource": false,
+  "nsis": {
+    "oneClick": false,
+    "allowElevation": true,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Electron Emerald"
+  }
+}
