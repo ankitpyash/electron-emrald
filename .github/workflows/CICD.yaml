@@ -3,7 +3,112 @@ on:
   push:
     branches:
       - main
+      - Feature-CICD
   pull_request:
     branches:
       - main
-      
+
+jobs:
+  setup:   #Job1
+    runs-on: ubuntu-latest  
+    steps:
+      - name: Checkout source       #step1 where we checkout the code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js            #step2 where we setup node environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.19
+          cache: 'npm'            #caches the npm dependencies to speed up the workflow
+
+      - name: Install dependencies      #step3 where we install the dependencies
+        id: deps-cache              #id is used to reference the step in later steps
+        run: npm ci                 #npm ci is used in CI/CD pipelines to install dependencies based on package-lock.json
+
+  quality:  #Job2
+    runs-on: ubuntu-latest
+    #needs: setup
+    steps:
+      - name: Checkout          #common step in all jobs to checkout the code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js            #common step in all jobs to setup node environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.19
+          cache: 'npm'
+
+      - name: Install dependencies       #common step in all jobs to install dependencies
+        run: npm install  #npm install is used here instead of npm ci to ensure that any new dependencies added in package.json are installed
+
+      - name: Run Prettier check        #step1 where we run prettier to check code formatting
+        run: npx prettier --write .
+
+      #- name: Install addlicense                   #step2 where we install addlicense tool to check license headers
+        #run: go install github.com/google/addlicense@latest   #installs the latest version of addlicense tool
+
+      #- name: Check license headers           #step3 where we check for license headers in the code files
+        #run: ~/go/bin/addlicense -check .
+
+      - name: Run ESLint            #step4 where we run eslint to check for linting issues
+        run: npm run lint
+
+  unit-test:   #Job3
+    runs-on: ubuntu-latest
+   # needs: quality
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js            #common step in all jobs to setup node environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.19
+          cache: 'npm'
+
+      - name: Install dependencies       #common step in all jobs to install dependencies
+        run: npm install
+
+      - name: Run unit tests         #step1 where we run the unit tests with coverage
+        run: npm test --coverage --passWithNoTests  #--passWithNoTests flag ensures that the job doesn't fail if there are no tests
+
+  security:   #Job4
+    runs-on: ubuntu-latest
+   # needs: unit-test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check outdated dependencies    #step1 where we check for outdated dependencies using npm outdated command
+        run: npm outdated || true  #|| true ensures that the job doesn't fail if there are outdated dependencies
+
+      - name: Run npm audit          #step2 where we run npm audit to check for vulnerabilities in dependencies
+        run: npm audit --audit-level=high  #--audit-level=high ensures that only high severity vulnerabilities will cause the job to fail
+
+  Build:    #job5
+    runs-on: windows-latest  #build requires windows runner for .exe
+  #  needs: security
+
+    steps:
+      - name: Checkout                   #steps common in all jobs to checkout the code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js            
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20.19
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Package Application         #step where we build the windows installer
+        run: npm run dist   #custom script defined in package.json to build windows installer
+
+      - name: List dist folder (debug)
+        run: dir dist
+
+      - name: Upload .exe as GitHub Artifact 
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: dist/*.exe
