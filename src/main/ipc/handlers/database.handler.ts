@@ -8,19 +8,19 @@ export class DatabaseHandler {
   }
 
   private setupHandlers(): void {
-    ipcMain.handle(IPC_CHANNELS.DATABASE.GET_USERS, () => 
+    ipcMain.handle(IPC_CHANNELS.DATABASE.GET_USERS, () =>
       this.userService.getAll()
     )
 
-    ipcMain.handle(IPC_CHANNELS.DATABASE.CREATE_USER, (_, userData) => 
+    ipcMain.handle(IPC_CHANNELS.DATABASE.CREATE_USER, (_, userData) =>
       this.userService.create(userData)
     )
 
-    ipcMain.handle(IPC_CHANNELS.DATABASE.UPDATE_USER, (_, id, userData) => 
+    ipcMain.handle(IPC_CHANNELS.DATABASE.UPDATE_USER, (_, id, userData) =>
       this.userService.update(id, userData)
     )
 
-    ipcMain.handle(IPC_CHANNELS.DATABASE.DELETE_USER, (_, id) => 
+    ipcMain.handle(IPC_CHANNELS.DATABASE.DELETE_USER, (_, id) =>
       this.userService.delete(id)
     )
   }

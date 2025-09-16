@@ -10,7 +10,11 @@ interface UserListProps {
   onDelete: (id: number) => void
 }
 
-export const UserList: React.FC<UserListProps> = ({ users, onEdit, onDelete }) => {
+export const UserList: React.FC<UserListProps> = ({
+  users,
+  onEdit,
+  onDelete,
+}) => {
   const { t } = useTranslation()
 
   return (

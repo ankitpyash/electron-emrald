@@ -13,16 +13,16 @@ export default defineConfig({
       output: {
         assetFileNames: '[name].[ext]',
         chunkFileNames: '[name].js',
-        entryFileNames: '[name].js'
-      }
-    }
+        entryFileNames: '[name].js',
+      },
+    },
   },
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src/renderer/src')
-    }
+      '@': path.resolve(__dirname, './src/renderer/src'),
+    },
   },
   server: {
-    port: 5173
-  }
+    port: 5173,
+  },
 })

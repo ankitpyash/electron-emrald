@@ -6,8 +6,8 @@ import { UserForm } from './UserForm'
 // Mock react-i18next
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: (key: string) => key
-  })
+    t: (key: string) => key,
+  }),
 }))
 
 describe('UserForm', () => {
@@ -19,12 +19,7 @@ describe('UserForm', () => {
   })
 
   it('renders form fields', () => {
-    render(
-      <UserForm
-        onSubmit={mockOnSubmit}
-        onCancel={mockOnCancel}
-      />
-    )
+    render(<UserForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />)
 
     expect(screen.getByTestId('name-input')).toBeDefined()
     expect(screen.getByTestId('email-input')).toBeDefined()
@@ -35,7 +30,7 @@ describe('UserForm', () => {
     const initialData = {
       name: 'John Doe',
       email: 'john@test.com',
-      age: 25
+      age: 25,
     }
 
     render(
@@ -52,12 +47,7 @@ describe('UserForm', () => {
   })
 
   it('submits form with valid data', async () => {
-    render(
-      <UserForm
-        onSubmit={mockOnSubmit}
-        onCancel={mockOnCancel}
-      />
-    )
+    render(<UserForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />)
 
     const nameInput = screen.getByTestId('name-input')
     const emailInput = screen.getByTestId('email-input')
@@ -74,18 +64,13 @@ describe('UserForm', () => {
       expect(mockOnSubmit).toHaveBeenCalledWith({
         name: 'John Doe',
         email: 'john@test.com',
-        age: 25
+        age: 25,
       })
     })
   })
 
   it('validates required fields', async () => {
-    render(
-      <UserForm
-        onSubmit={mockOnSubmit}
-        onCancel={mockOnCancel}
-      />
-    )
+    render(<UserForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />)
 
     const submitButton = screen.getByTestId('submit-button')
     fireEvent.click(submitButton)
@@ -94,18 +79,13 @@ describe('UserForm', () => {
       expect(mockOnSubmit).toHaveBeenCalledWith({
         name: '',
         email: '',
-        age: undefined
+        age: undefined,
       })
     })
   })
 
   it('submits form with invalid email', async () => {
-    render(
-      <UserForm
-        onSubmit={mockOnSubmit}
-        onCancel={mockOnCancel}
-      />
-    )
+    render(<UserForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />)
 
     const nameInput = screen.getByTestId('name-input')
     const emailInput = screen.getByTestId('email-input')
@@ -120,18 +100,13 @@ describe('UserForm', () => {
       expect(mockOnSubmit).toHaveBeenCalledWith({
         name: 'John Doe',
         email: 'invalid-email',
-        age: undefined
+        age: undefined,
       })
     })
   })
 
   it('calls onCancel when cancel button is clicked', () => {
-    render(
-      <UserForm
-        onSubmit={mockOnSubmit}
-        onCancel={mockOnCancel}
-      />
-    )
+    render(<UserForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />)
 
     const cancelButton = screen.getByTestId('cancel-button')
     fireEvent.click(cancelButton)
@@ -140,12 +115,7 @@ describe('UserForm', () => {
   })
 
   it('handles age as optional field', async () => {
-    render(
-      <UserForm
-        onSubmit={mockOnSubmit}
-        onCancel={mockOnCancel}
-      />
-    )
+    render(<UserForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />)
 
     const nameInput = screen.getByTestId('name-input')
     const emailInput = screen.getByTestId('email-input')
@@ -160,7 +130,7 @@ describe('UserForm', () => {
       expect(mockOnSubmit).toHaveBeenCalledWith({
         name: 'John Doe',
         email: 'john@test.com',
-        age: undefined
+        age: undefined,
       })
     })
   })

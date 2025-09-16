@@ -7,10 +7,10 @@ import { WindowHandler } from './handlers/window.handler'
 
 // Mock handlers
 vi.mock('./handlers/database.handler', () => ({
-  DatabaseHandler: vi.fn()
+  DatabaseHandler: vi.fn(),
 }))
 vi.mock('./handlers/window.handler', () => ({
-  WindowHandler: vi.fn()
+  WindowHandler: vi.fn(),
 }))
 
 describe('IpcManager', () => {
@@ -37,12 +37,12 @@ describe('IpcManager', () => {
   describe('initialize', () => {
     it('should log initialization message', () => {
       const consoleSpy = vi.spyOn(console, 'log').mockImplementation(() => {})
-      
+
       ipcManager = new IpcManager(mockUserService, mockMainWindow)
       ipcManager.initialize()
 
       expect(consoleSpy).toHaveBeenCalledWith('IPC handlers initialized')
-      
+
       consoleSpy.mockRestore()
     })
   })

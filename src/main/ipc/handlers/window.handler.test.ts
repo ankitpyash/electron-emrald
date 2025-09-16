@@ -6,9 +6,9 @@ import { IPC_CHANNELS } from '../../../shared/constants/ipc-channels'
 // Mock electron
 vi.mock('electron', () => ({
   ipcMain: {
-    handle: vi.fn()
+    handle: vi.fn(),
   },
-  BrowserWindow: vi.fn()
+  BrowserWindow: vi.fn(),
 }))
 
 describe('WindowHandler', () => {
@@ -21,7 +21,7 @@ describe('WindowHandler', () => {
       maximize: vi.fn(),
       unmaximize: vi.fn(),
       close: vi.fn(),
-      isMaximized: vi.fn()
+      isMaximized: vi.fn(),
     } as any
 
     vi.clearAllMocks()
@@ -64,7 +64,7 @@ describe('WindowHandler', () => {
 
     it('should handle MAXIMIZE when window is not maximized', () => {
       mockMainWindow.isMaximized = vi.fn().mockReturnValue(false)
-      
+
       const handleCall = (ipcMain.handle as any).mock.calls.find(
         (call: any) => call[0] === IPC_CHANNELS.WINDOW.MAXIMIZE
       )
@@ -79,7 +79,7 @@ describe('WindowHandler', () => {
 
     it('should handle MAXIMIZE when window is maximized', () => {
       mockMainWindow.isMaximized = vi.fn().mockReturnValue(true)
-      
+
       const handleCall = (ipcMain.handle as any).mock.calls.find(
         (call: any) => call[0] === IPC_CHANNELS.WINDOW.MAXIMIZE
       )

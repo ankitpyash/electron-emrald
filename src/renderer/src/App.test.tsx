@@ -7,9 +7,9 @@ vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string) => key,
     i18n: {
-      changeLanguage: vi.fn()
-    }
-  })
+      changeLanguage: vi.fn(),
+    },
+  }),
 }))
 
 // Mock electronAPI
@@ -18,18 +18,18 @@ const mockElectronAPI = {
     getAll: vi.fn(),
     create: vi.fn(),
     update: vi.fn(),
-    delete: vi.fn()
+    delete: vi.fn(),
   },
   window: {
     minimize: vi.fn(),
     maximize: vi.fn(),
-    close: vi.fn()
-  }
+    close: vi.fn(),
+  },
 }
 
 Object.defineProperty(window, 'electronAPI', {
   value: mockElectronAPI,
-  writable: true
+  writable: true,
 })
 
 describe('App', () => {
@@ -40,14 +40,12 @@ describe('App', () => {
 
   it('renders main title', async () => {
     render(<App />)
-    
+
     expect(screen.getByText('title')).toBeInTheDocument()
   })
 
   it('loads users on mount', async () => {
-    const mockUsers = [
-      { id: 1, name: 'John', email: 'john@test.com', age: 25 }
-    ]
+    const mockUsers = [{ id: 1, name: 'John', email: 'john@test.com', age: 25 }]
     mockElectronAPI.user.getAll.mockResolvedValue(mockUsers)
 
     render(<App />)
@@ -87,7 +85,7 @@ describe('App', () => {
 
   it('handles error when electronAPI is not available', async () => {
     const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
-    
+
     // Temporarily remove electronAPI
     delete (window as any).electronAPI
 
@@ -105,7 +103,7 @@ describe('App', () => {
   it('displays users in table', async () => {
     const mockUsers = [
       { id: 1, name: 'John', email: 'john@test.com', age: 25 },
-      { id: 2, name: 'Jane', email: 'jane@test.com', age: 30 }
+      { id: 2, name: 'Jane', email: 'jane@test.com', age: 30 },
     ]
     mockElectronAPI.user.getAll.mockResolvedValue(mockUsers)
 

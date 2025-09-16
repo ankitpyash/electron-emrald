@@ -22,6 +22,5 @@ export class WindowHandler {
     ipcMain.handle(IPC_CHANNELS.WINDOW.CLOSE, () => {
       this.mainWindow.close()
     })
-
   }
 }

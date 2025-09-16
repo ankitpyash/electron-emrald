@@ -6,8 +6,8 @@ import { IPC_CHANNELS } from '../../../shared/constants/ipc-channels'
 // Mock electron ipcMain
 vi.mock('electron', () => ({
   ipcMain: {
-    handle: vi.fn()
-  }
+    handle: vi.fn(),
+  },
 }))
 
 describe('DatabaseHandler', () => {
@@ -19,7 +19,7 @@ describe('DatabaseHandler', () => {
       getAll: vi.fn(),
       create: vi.fn(),
       update: vi.fn(),
-      delete: vi.fn()
+      delete: vi.fn(),
     } as any
 
     vi.clearAllMocks()

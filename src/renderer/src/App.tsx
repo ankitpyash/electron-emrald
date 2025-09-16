@@ -10,7 +10,7 @@ import { CreateUserDto, UpdateUserDto } from '../../shared/types'
 
 declare global {
   interface Window {
-    electronAPI?: {
+    electronAPI: {
       user: {
         getAll: () => Promise<User[]>
         create: (userData: CreateUserDto) => Promise<User>
@@ -51,7 +51,9 @@ function App() {
 
   const handleCreateUser = async (userData: CreateUserDto) => {
     try {
-      if (!window.electronAPI) return
+      if (!window.electronAPI) {
+        return
+      }
       await window.electronAPI.user.create(userData)
       loadUsers()
     } catch (error) {
@@ -60,7 +62,9 @@ function App() {
   }
 
   const handleUpdateUser = async (userData: UpdateUserDto) => {
-    if (!editingUser || !window.electronAPI) return
+    if (!editingUser || !window.electronAPI) {
+      return
+    }
     try {
       await window.electronAPI.user.update(editingUser.id, userData)
       loadUsers()
@@ -73,7 +77,9 @@ function App() {
   const handleDeleteUser = async (id: number) => {
     if (confirm(t('confirmDelete'))) {
       try {
-        if (!window.electronAPI) return
+        if (!window.electronAPI) {
+          return
+        }
         await window.electronAPI.user.delete(id)
         loadUsers()
       } catch (error) {
@@ -106,7 +112,7 @@ function App() {
         <h1 className="text-3xl font-bold">{t('title')}</h1>
         <LanguageSelector />
       </div>
-      
+
       <div className="flex justify-between items-center mb-6">
         <Button onClick={() => setIsFormOpen(true)}>
           <Plus className="h-4 w-4 mr-2" />

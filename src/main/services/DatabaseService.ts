@@ -8,13 +8,13 @@ export class DatabaseService {
 
   constructor() {
     const dbPath = path.join(app.getPath('userData'), 'database.sqlite')
-    
+
     this.dataSource = new DataSource({
       type: 'better-sqlite3',
       database: dbPath,
       entities: [User],
       synchronize: true,
-      logging: false
+      logging: false,
     })
 
     this.initialize()

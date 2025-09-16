@@ -7,7 +7,9 @@ export class UserService implements IUserService {
   private userRepository: Repository<User>
 
   constructor(private databaseService: DatabaseService) {
-    this.userRepository = this.databaseService.getDataSource().getRepository(User)
+    this.userRepository = this.databaseService
+      .getDataSource()
+      .getRepository(User)
   }
 
   async getAll(): Promise<User[]> {
@@ -22,7 +24,9 @@ export class UserService implements IUserService {
   async update(id: number, userData: UpdateUserDto): Promise<User> {
     await this.userRepository.update(id, userData)
     const user = await this.userRepository.findOneBy({ id })
-    if (!user) throw new Error('User not found')
+    if (!user) {
+      throw new Error('User not found')
+    }
     return user
   }
 

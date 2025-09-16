@@ -20,8 +20,8 @@ describe('UserService', () => {
 
     mockDatabaseService = {
       getDataSource: vi.fn().mockReturnValue({
-        getRepository: vi.fn().mockReturnValue(mockRepository)
-      })
+        getRepository: vi.fn().mockReturnValue(mockRepository),
+      }),
     } as any
 
     userService = new UserService(mockDatabaseService)
@@ -31,7 +31,7 @@ describe('UserService', () => {
     it('should return all users', async () => {
       const mockUsers = [
         { id: 1, name: 'John', email: 'john@test.com', age: 25 },
-        { id: 2, name: 'Jane', email: 'jane@test.com', age: 30 }
+        { id: 2, name: 'Jane', email: 'jane@test.com', age: 30 },
       ]
       mockRepository.find = vi.fn().mockResolvedValue(mockUsers)
 
@@ -46,7 +46,7 @@ describe('UserService', () => {
     it('should create a new user', async () => {
       const userData = { name: 'John', email: 'john@test.com', age: 25 }
       const mockUser = { id: 1, ...userData }
-      
+
       mockRepository.create = vi.fn().mockReturnValue(mockUser)
       mockRepository.save = vi.fn().mockResolvedValue(mockUser)
 
@@ -71,15 +71,18 @@ describe('UserService', () => {
       const result = await userService.update(userId, updateData)
 
       expect(result).toEqual(updatedUser)
-      expect(mockRepository.findOne).toHaveBeenCalledWith({ where: { id: userId } })
+      expect(mockRepository.findOne).toHaveBeenCalledWith({
+        where: { id: userId },
+      })
       expect(mockRepository.save).toHaveBeenCalledWith(updatedUser)
     })
 
     it('should throw error if user not found', async () => {
       mockRepository.findOne = vi.fn().mockResolvedValue(null)
 
-      await expect(userService.update(999, { name: 'Test' }))
-        .rejects.toThrow('User not found')
+      await expect(userService.update(999, { name: 'Test' })).rejects.toThrow(
+        'User not found'
+      )
     })
   })
 

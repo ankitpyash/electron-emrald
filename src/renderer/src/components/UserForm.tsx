@@ -3,7 +3,13 @@ import { useTranslation } from 'react-i18next'
 import { Button } from './ui/button'
 import { Input } from './ui/input'
 import { Label } from './ui/label'
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from './ui/dialog'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+} from './ui/dialog'
 import { CreateUserDto, UpdateUserDto } from '../../../shared/types'
 import { User } from '../../../shared/entities/User'
 
@@ -13,12 +19,16 @@ interface UserFormProps {
   initialData?: Partial<User>
 }
 
-export const UserForm: React.FC<UserFormProps> = ({ onSubmit, onCancel, initialData }) => {
+export const UserForm: React.FC<UserFormProps> = ({
+  onSubmit,
+  onCancel,
+  initialData,
+}) => {
   const { t } = useTranslation()
   const [formData, setFormData] = useState({
     name: initialData?.name || '',
     email: initialData?.email || '',
-    age: initialData?.age?.toString() || ''
+    age: initialData?.age?.toString() || '',
   })
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -26,7 +36,7 @@ export const UserForm: React.FC<UserFormProps> = ({ onSubmit, onCancel, initialD
     const userData = {
       name: formData.name,
       email: formData.email,
-      age: formData.age ? parseInt(formData.age) : undefined
+      age: formData.age ? parseInt(formData.age) : undefined,
     }
     onSubmit(userData)
     onCancel()
@@ -37,7 +47,9 @@ export const UserForm: React.FC<UserFormProps> = ({ onSubmit, onCancel, initialD
     <Dialog open={true} onOpenChange={onCancel}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{initialData ? t('editUser') : t('addUser')}</DialogTitle>
+          <DialogTitle>
+            {initialData ? t('editUser') : t('addUser')}
+          </DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -46,7 +58,9 @@ export const UserForm: React.FC<UserFormProps> = ({ onSubmit, onCancel, initialD
               id="name"
               data-testid="name-input"
               value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, name: e.target.value })
+              }
               required
             />
           </div>
@@ -57,7 +71,9 @@ export const UserForm: React.FC<UserFormProps> = ({ onSubmit, onCancel, initialD
               data-testid="email-input"
               type="email"
               value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, email: e.target.value })
+              }
               required
             />
           </div>
@@ -68,14 +84,23 @@ export const UserForm: React.FC<UserFormProps> = ({ onSubmit, onCancel, initialD
               data-testid="age-input"
               type="number"
               value={formData.age}
-              onChange={(e) => setFormData({ ...formData, age: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, age: e.target.value })
+              }
             />
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" onClick={onCancel} data-testid="cancel-button">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={onCancel}
+              data-testid="cancel-button"
+            >
               {t('cancel')}
             </Button>
-            <Button type="submit" data-testid="submit-button">{t('save')}</Button>
+            <Button type="submit" data-testid="submit-button">
+              {t('save')}
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>
