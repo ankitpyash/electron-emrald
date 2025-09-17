@@ -1,9 +1,7 @@
 import { describe, it, expect } from 'vitest'
-
+import { IPC_CHANNELS } from './ipc-channels'
 describe('IPC_CHANNELS', () => {
   it('should have DATABASE channels', async () => {
-    const { IPC_CHANNELS } = await import('./ipc-channels')
-
     expect(IPC_CHANNELS.DATABASE).toBeDefined()
     expect(IPC_CHANNELS.DATABASE.GET_USERS).toBe('database:get-users')
     expect(IPC_CHANNELS.DATABASE.CREATE_USER).toBe('database:create-user')
