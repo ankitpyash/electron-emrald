@@ -28,12 +28,12 @@ describe('ExpressServer', () => {
   describe('start', () => {
     it('should start server on specified port', async () => {
       const startSpy = vi.spyOn(expressServer, 'start')
-      
+
       // Mock the actual server start to avoid real network operations
       startSpy.mockResolvedValue(undefined)
-      
+
       await expressServer.start(3001)
-      
+
       expect(startSpy).toHaveBeenCalledWith(3001)
     })
   })

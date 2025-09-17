@@ -21,7 +21,6 @@ vi.mock('typeorm', () => ({
 
 describe('DatabaseService', () => {
   let databaseService: DatabaseService
-  let mockDataSource: DataSource
 
   beforeEach(() => {
     vi.clearAllMocks()
