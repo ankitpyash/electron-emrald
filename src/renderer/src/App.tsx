@@ -51,6 +51,7 @@ function App() {
   }
 
   const handleDeleteUser = async (id: number) => {
+    //NOTE: This need to be removed with react confirm box
     if (confirm(t('confirmDelete'))) {
       try {
         await userAPI.delete(id)
