@@ -7,24 +7,7 @@ import { LanguageSelector } from './components/LanguageSelector'
 import { Plus } from 'lucide-react'
 import { User } from '../../shared/entities/User'
 import { CreateUserDto, UpdateUserDto } from '../../shared/types'
-
-declare global {
-  interface Window {
-    electronAPI: {
-      user: {
-        getAll: () => Promise<User[]>
-        create: (userData: CreateUserDto) => Promise<User>
-        update: (id: number, userData: UpdateUserDto) => Promise<User>
-        delete: (id: number) => Promise<void>
-      }
-      window: {
-        minimize: () => Promise<void>
-        maximize: () => Promise<void>
-        close: () => Promise<void>
-      }
-    }
-  }
-}
+import { userAPI } from './services/api'
 
 function App() {
   const { t } = useTranslation()
@@ -38,11 +21,7 @@ function App() {
 
   const loadUsers = async () => {
     try {
-      if (!window.electronAPI) {
-        console.error('electronAPI not available')
-        return
-      }
-      const users = await window.electronAPI.user.getAll()
+      const users = await userAPI.getAll()
       setUsers(users)
     } catch (error) {
       console.error('Failed to load users:', error)
@@ -51,10 +30,7 @@ function App() {
 
   const handleCreateUser = async (userData: CreateUserDto) => {
     try {
-      if (!window.electronAPI) {
-        return
-      }
-      await window.electronAPI.user.create(userData)
+      await userAPI.create(userData)
       loadUsers()
     } catch (error) {
       console.error('Failed to create user:', error)
@@ -62,11 +38,11 @@ function App() {
   }
 
   const handleUpdateUser = async (userData: UpdateUserDto) => {
-    if (!editingUser || !window.electronAPI) {
+    if (!editingUser) {
       return
     }
     try {
-      await window.electronAPI.user.update(editingUser.id, userData)
+      await userAPI.update(editingUser.id, userData)
       loadUsers()
       setEditingUser(undefined)
     } catch (error) {
@@ -77,10 +53,7 @@ function App() {
   const handleDeleteUser = async (id: number) => {
     if (confirm(t('confirmDelete'))) {
       try {
-        if (!window.electronAPI) {
-          return
-        }
-        await window.electronAPI.user.delete(id)
+        await userAPI.delete(id)
         loadUsers()
       } catch (error) {
         console.error('Failed to delete user:', error)
