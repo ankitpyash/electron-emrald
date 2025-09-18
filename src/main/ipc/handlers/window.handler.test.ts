@@ -12,7 +12,6 @@ vi.mock('electron', () => ({
 }))
 
 describe('WindowHandler', () => {
-  let windowHandler: WindowHandler
   let mockMainWindow: BrowserWindow
 
   beforeEach(() => {
@@ -29,7 +28,7 @@ describe('WindowHandler', () => {
 
   describe('constructor', () => {
     it('should setup IPC handlers', () => {
-      windowHandler = new WindowHandler(mockMainWindow)
+      new WindowHandler(mockMainWindow)
 
       expect(ipcMain.handle).toHaveBeenCalledWith(
         IPC_CHANNELS.WINDOW.MINIMIZE,
@@ -48,7 +47,7 @@ describe('WindowHandler', () => {
 
   describe('IPC handlers', () => {
     beforeEach(() => {
-      windowHandler = new WindowHandler(mockMainWindow)
+      new WindowHandler(mockMainWindow)
     })
 
     it('should handle MINIMIZE', () => {

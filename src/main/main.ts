@@ -2,12 +2,14 @@ import { app, BrowserWindow } from 'electron'
 import path from 'path'
 import { DatabaseService } from './services/DatabaseService'
 import { UserService } from './services/UserService'
+import { ExpressServer } from './server/express-server'
 import { IpcManager } from './ipc/ipc-manager'
 
 class Application {
   private mainWindow: BrowserWindow | null = null
   private databaseService: DatabaseService
   private userService: UserService
+  private expressServer: ExpressServer | null = null
   private ipcManager: IpcManager | null = null
 
   constructor() {
@@ -17,12 +19,14 @@ class Application {
   }
 
   private init(): void {
-    app.whenReady().then(() => {
+    app.whenReady().then(async () => {
+      await this.startExpressServer()
       this.createWindow()
-      this.setupIpcHandlers()
+      this.setupWindowHandlers()
     })
 
     app.on('window-all-closed', () => {
+      this.stopExpressServer()
       if (process.platform !== 'darwin') {
         app.quit()
       }
@@ -55,9 +59,20 @@ class Application {
     }
   }
 
-  private setupIpcHandlers(): void {
+  private async startExpressServer(): Promise<void> {
+    this.expressServer = new ExpressServer(this.userService)
+    await this.expressServer.start(3001)
+  }
+
+  private stopExpressServer(): void {
+    if (this.expressServer) {
+      this.expressServer.stop()
+    }
+  }
+
+  private setupWindowHandlers(): void {
     if (this.mainWindow) {
-      this.ipcManager = new IpcManager(this.userService, this.mainWindow)
+      this.ipcManager = new IpcManager(this.mainWindow)
       this.ipcManager.initialize()
     }
   }
