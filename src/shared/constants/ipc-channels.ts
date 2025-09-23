@@ -10,6 +10,10 @@ export const IPC_CHANNELS = {
     MAXIMIZE: 'window:maximize',
     CLOSE: 'window:close',
   },
+  SYSTEM: {
+    GET_LANGUAGE: 'system:get-language',
+    SET_LANGUAGE: 'system:set-language',
+  },
 } as const
 
 export type IpcChannels = typeof IPC_CHANNELS

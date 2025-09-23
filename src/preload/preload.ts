@@ -1,19 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron'
 import { CreateUserDto, UpdateUserDto } from '../shared/types'
-
-const IPC_CHANNELS = {
-  DATABASE: {
-    GET_USERS: 'database:get-users',
-    CREATE_USER: 'database:create-user',
-    UPDATE_USER: 'database:update-user',
-    DELETE_USER: 'database:delete-user',
-  },
-  WINDOW: {
-    MINIMIZE: 'window:minimize',
-    MAXIMIZE: 'window:maximize',
-    CLOSE: 'window:close',
-  },
-} as const
+import { IPC_CHANNELS } from '../shared/constants/ipc-channels'
 
 const electronAPI = {
   user: {
@@ -26,6 +13,10 @@ const electronAPI = {
     minimize: () => ipcRenderer.invoke(IPC_CHANNELS.WINDOW.MINIMIZE),
     maximize: () => ipcRenderer.invoke(IPC_CHANNELS.WINDOW.MAXIMIZE),
     close: () => ipcRenderer.invoke(IPC_CHANNELS.WINDOW.CLOSE)
+  },
+  system: {
+    getLanguage: () => ipcRenderer.invoke(IPC_CHANNELS.SYSTEM.GET_LANGUAGE),
+    setLanguage: (language: string) => ipcRenderer.invoke(IPC_CHANNELS.SYSTEM.SET_LANGUAGE, language)
   }
 }
 
