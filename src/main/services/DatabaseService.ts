@@ -2,6 +2,7 @@ import { DataSource } from 'typeorm'
 import { User } from '../../shared/entities/User'
 import path from 'path'
 import { app } from 'electron'
+import Database from 'better-sqlite3-multiple-ciphers'
 
 export class DatabaseService {
   private dataSource: DataSource
@@ -15,6 +16,11 @@ export class DatabaseService {
       entities: [User],
       synchronize: true,
       logging: false,
+      driver: Database,
+      prepareDatabase: (db) => {
+        db.pragma(`cipher='sqlcipher'`)
+        db.pragma(`key='my-secret-key'`)
+      },
     })
 
     this.initialize()
